@@ -1,0 +1,166 @@
+event_detector_operator_plugin:
+  ros__parameters:
+
+    # use_sim_time: true
+    startup_state: 3
+
+    # buffer parameters
+    buffer:
+      default_time: 30.0
+      default_queue_size: 20
+      use_msg_stamp: true
+
+    # analysis parameters
+    analysis:
+      default_period: 1.0
+
+    # client names (= node IDs of the clients in the Kubernetes cluster)
+    clients:
+      - vehicle_00
+      - vehicle_01
+      - vehicle_02
+      - vehicle_03
+      - vehicle_04
+      - vehicle_05
+      - vehicle_06
+      - vehicle_07
+      - vehicle_08
+      - vehicle_09
+      - vehicle_10
+      - vehicle_11
+      - vehicle_12
+      - vehicle_13
+      - vehicle_14
+
+    # client parameters by client name
+    client_params:
+      vehicle_00:
+        tf_prefix: vehicles/vehicle_00
+        data_types:
+          - sensor_msgs__PointCloud2
+          - geometry_msgs__PoseStamped
+        data_type_params:
+          geometry_msgs__PoseStamped:
+            topics:
+              - /vehicles/vehicle_00/pose
+          sensor_msgs__PointCloud2:
+            topics:
+              - /vehicles/vehicle_00/lidar_center/pointcloud
+      vehicle_01:
+        tf_prefix: vehicles/vehicle_01
+        data_types:
+          - sensor_msgs__PointCloud2
+          - geometry_msgs__PoseStamped
+        data_type_params:
+          geometry_msgs__PoseStamped:
+            topics:
+              - /vehicles/vehicle_01/pose
+          sensor_msgs__PointCloud2:
+            topics:
+              - /vehicles/vehicle_01/lidar_center/pointcloud
+      vehicle_02:
+        data_types:
+          - geometry_msgs__PoseStamped
+        data_type_params:
+          geometry_msgs__PoseStamped:
+            topics:
+              - /vehicles/vehicle_02/pose
+      vehicle_03:
+        data_types:
+          - geometry_msgs__PoseStamped
+        data_type_params:
+          geometry_msgs__PoseStamped:
+            topics:
+              - /vehicles/vehicle_03/pose
+      vehicle_04:
+        data_types:
+          - geometry_msgs__PoseStamped
+        data_type_params:
+          geometry_msgs__PoseStamped:
+            topics:
+              - /vehicles/vehicle_04/pose
+      vehicle_05:
+        data_types:
+          - geometry_msgs__PoseStamped
+        data_type_params:
+          geometry_msgs__PoseStamped:
+            topics:
+              - /vehicles/vehicle_05/pose
+      vehicle_06:
+        data_types:
+          - geometry_msgs__PoseStamped
+        data_type_params:
+          geometry_msgs__PoseStamped:
+            topics:
+              - /vehicles/vehicle_06/pose
+      vehicle_07:
+        data_types:
+          - geometry_msgs__PoseStamped
+        data_type_params:
+          geometry_msgs__PoseStamped:
+            topics:
+              - /vehicles/vehicle_07/pose
+      vehicle_08:
+        data_types:
+          - geometry_msgs__PoseStamped
+        data_type_params:
+          geometry_msgs__PoseStamped:
+            topics:
+              - /vehicles/vehicle_08/pose
+      vehicle_09:
+        data_types:
+          - geometry_msgs__PoseStamped
+        data_type_params:
+          geometry_msgs__PoseStamped:
+            topics:
+              - /vehicles/vehicle_09/pose
+      vehicle_10:
+        data_types:
+          - geometry_msgs__PoseStamped
+        data_type_params:
+          geometry_msgs__PoseStamped:
+            topics:
+              - /vehicles/vehicle_10/pose
+      vehicle_11:
+        data_types:
+          - geometry_msgs__PoseStamped
+        data_type_params:
+          geometry_msgs__PoseStamped:
+            topics:
+              - /vehicles/vehicle_11/pose
+      vehicle_12:
+        data_types:
+          - geometry_msgs__PoseStamped
+        data_type_params:
+          geometry_msgs__PoseStamped:
+            topics:
+              - /vehicles/vehicle_12/pose
+      vehicle_13:
+        data_types:
+          - geometry_msgs__PoseStamped
+        data_type_params:
+          geometry_msgs__PoseStamped:
+            topics:
+              - /vehicles/vehicle_13/pose
+      vehicle_14:
+        data_types:
+          - geometry_msgs__PoseStamped
+        data_type_params:
+          geometry_msgs__PoseStamped:
+            topics:
+              - /vehicles/vehicle_14/pose
+
+    # rule names
+    rules:
+      - event_detector_operator_plugin::PosePointCloudDbRecordingRule
+
+    # analysis rule parameters by rule name
+    rule_params:
+
+      event_detector_operator_plugin::PosePointCloudDbRecordingRule:
+        enabled: true
+        parameters:
+          communication_type: "TYPE_MQTT"         # possible types: TYPE_MQTT or TYPE_ZENOH
+          node_name_cloud: "cloud"                # node running the recording
+          max_distance_to_start_deployment: 50.0
+          min_distance_to_stop_deployment: 100.0

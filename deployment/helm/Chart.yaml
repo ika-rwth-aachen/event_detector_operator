@@ -1,0 +1,9 @@
+apiVersion: v2
+name: event-detector-operator
+version: 2.2.0
+appVersion: 2.2.0
+description: event_detector action plugin for operator applications
+dependencies:
+  - repository: oci://ghcr.io/openads-project/openads-helm
+    name: openadservice
+    version: 1.3.2

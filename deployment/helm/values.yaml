@@ -1,0 +1,24 @@
+openadservice:
+  name: event-detector-operator
+  image: ghcr.io/ika-rwth-aachen/event_detector_operator:v2.2.0
+  env:
+    # --- name ------
+    NAMESPACE: /
+    NAME: event_detector_operator_plugin
+    # --- other -----
+    LOG_LEVEL: info
+    USE_SIM_TIME: false
+    PARAMS: /docker-ros/ws/install/event_detector_operator_plugin/share/event_detector_operator_plugin/config/params.yml
+    STARTUP_STATE: None
+  args:
+  - /bin/bash
+  - -ic
+  - |
+    ros2 launch event_detector_operator_plugin event_detector_operator_plugin.launch.py \
+      namespace:=${NAMESPACE} \
+      name:=${NAME} \
+      log_level:=${LOG_LEVEL} \
+      params:=${PARAMS} \
+      startup_state:=${STARTUP_STATE}
+  rosParamFileMountPath: /docker-ros/ws/install/event_detector_operator_plugin/share/event_detector_operator_plugin/config/params.yml
+  rosParamFileData: null

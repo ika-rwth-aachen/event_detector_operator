@@ -1,0 +1,9 @@
+repositories:
+  application_manager_interfaces:
+    type: git
+    url: https://github.com/ika-rwth-aachen/application_manager_interfaces.git
+    version: v2.2.0
+  event_detector:
+    type: git
+    url: https://github.com/ika-rwth-aachen/event_detector.git
+    version: v1.2.0

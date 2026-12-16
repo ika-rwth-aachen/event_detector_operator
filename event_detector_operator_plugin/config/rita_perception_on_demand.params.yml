@@ -1,0 +1,46 @@
+event_detector_operator_plugin:
+  ros__parameters:
+
+    # use_sim_time: false
+    startup_state: 3
+
+    # buffer parameters
+    buffer:
+      default_time: 10.0
+      default_queue_size: 20
+      use_msg_stamp: true
+
+    # analysis parameters
+    analysis:
+      default_period: 1.0
+
+    # client names
+    clients:
+      - etsi_its_conversion_receiver
+
+    # client parameters by client name
+    client_params:
+      etsi_its_conversion_receiver:
+        data_types:
+          - etsi_its_cam_msgs__CAM
+        data_type_params:
+          etsi_its_cam_msgs__CAM:
+            topics:
+              - /communication/etsi_its_conversion_receiver/cam
+
+    # rule names
+    rules:
+      - event_detector_operator_plugin::RitaPerceptionOnDemandRule
+
+    # analysis rule parameters by rule name
+    rule_params:
+
+      event_detector_operator_plugin::RitaPerceptionOnDemandRule:
+        enabled: true
+        parameters:
+          target_station_id: 45
+          risu_profile_ids:
+            - srisu1
+            - srisu2
+            - srisu3
+            - srisu4

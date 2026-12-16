@@ -1,0 +1,140 @@
+event_detector_operator_plugin:
+  ros__parameters:
+
+    # use_sim_time: false
+    startup_state: 3
+
+    # buffer parameters
+    buffer:
+      default_time: 10.0
+      default_queue_size: 20
+      use_msg_stamp: true                          # CAMs have no header: stamped with the receive time
+
+    # analysis parameters
+    analysis:
+      default_period: 0.2                          # s, decision delay of at most one analysis period (two CAM periods at 10 Hz)
+
+    # client names: one client per connected vehicle (requester ID = client name)
+    clients:
+      - vehicle1
+      - vehicle2
+      - vehicle3
+      - vehicle4
+      - vehicle5
+      - vehicle6
+      - vehicle7
+      - vehicle8
+      - vehicle9
+      - vehicle10
+
+    # client parameters by client name
+    client_params:
+      vehicle1:
+        data_types:
+          - etsi_its_cam_msgs__CAM
+        data_type_params:
+          etsi_its_cam_msgs__CAM:
+            topics:
+              - /vehicle1/cam
+      vehicle2:
+        data_types:
+          - etsi_its_cam_msgs__CAM
+        data_type_params:
+          etsi_its_cam_msgs__CAM:
+            topics:
+              - /vehicle2/cam
+      vehicle3:
+        data_types:
+          - etsi_its_cam_msgs__CAM
+        data_type_params:
+          etsi_its_cam_msgs__CAM:
+            topics:
+              - /vehicle3/cam
+      vehicle4:
+        data_types:
+          - etsi_its_cam_msgs__CAM
+        data_type_params:
+          etsi_its_cam_msgs__CAM:
+            topics:
+              - /vehicle4/cam
+      vehicle5:
+        data_types:
+          - etsi_its_cam_msgs__CAM
+        data_type_params:
+          etsi_its_cam_msgs__CAM:
+            topics:
+              - /vehicle5/cam
+      vehicle6:
+        data_types:
+          - etsi_its_cam_msgs__CAM
+        data_type_params:
+          etsi_its_cam_msgs__CAM:
+            topics:
+              - /vehicle6/cam
+      vehicle7:
+        data_types:
+          - etsi_its_cam_msgs__CAM
+        data_type_params:
+          etsi_its_cam_msgs__CAM:
+            topics:
+              - /vehicle7/cam
+      vehicle8:
+        data_types:
+          - etsi_its_cam_msgs__CAM
+        data_type_params:
+          etsi_its_cam_msgs__CAM:
+            topics:
+              - /vehicle8/cam
+      vehicle9:
+        data_types:
+          - etsi_its_cam_msgs__CAM
+        data_type_params:
+          etsi_its_cam_msgs__CAM:
+            topics:
+              - /vehicle9/cam
+      vehicle10:
+        data_types:
+          - etsi_its_cam_msgs__CAM
+        data_type_params:
+          etsi_its_cam_msgs__CAM:
+            topics:
+              - /vehicle10/cam
+
+    # rule names
+    rules:
+      - event_detector_operator_plugin::CooperativePerceptionPlanningRule
+
+    # analysis rule parameters by rule name
+    rule_params:
+
+      event_detector_operator_plugin::CooperativePerceptionPlanningRule:
+        enabled: true
+        parameters:
+          deployment_action_name: /analysis/deployment_request
+          communication_type: TYPE_MQTT
+          max_distance_to_start_deployment: 65.0     # m, start below (geofence with hysteresis)
+          min_distance_to_stop_deployment: 100.0     # m, stop above
+          location_id: roundabout
+          position_location_x: 292112.494            # UTM 32N, center of the location
+          position_location_y: 5630336.427
+          utm_zone: 32
+          utm_northp: true
+          location_stations:                         # sRISUs of the location
+            - srisu5
+            - srisu6
+            - srisu7
+            - srisu8
+          node_name_edge_server: srisu8              # edge unit: runs the application and the MQTT broker
+          node_name_collective: collective           # node publishing the data of all connected vehicles
+          cpm_topic_pattern: "/{requester}/cpm"
+          route_topic_pattern: "/{requester}/route"
+          trajectory_topic_pattern: "/{requester}/trajectory"
+          object_list_topics:                        # object list topics per sRISU of the location
+            srisu5:
+              - /srisu5/perception/point_cloud_object_detection/object_list
+            srisu6:
+              - /srisu6/perception/point_cloud_object_detection/object_list
+            srisu7:
+              - /srisu7/perception/point_cloud_object_detection/object_list
+            srisu8:
+              - /srisu8/perception/point_cloud_object_detection/object_list

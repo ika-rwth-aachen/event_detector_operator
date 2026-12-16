@@ -1,0 +1,53 @@
+event_detector_operator_plugin:
+  ros__parameters:
+
+    # use_sim_time: false
+    startup_state: 3
+
+    buffer:
+      default_time: 10.0
+      default_queue_size: 20
+      use_msg_stamp: true
+
+    analysis:
+      default_period: 1.0
+
+    clients:
+      - roundabout
+      - intersection
+
+    client_params:
+      roundabout:
+        data_types:
+          - perception_msgs__ObjectList
+        data_type_params:
+          perception_msgs__ObjectList:
+            topics:
+              - /understanding/object_fusion_roundabout/fused_object_list
+
+      intersection:
+        data_types:
+          - perception_msgs__ObjectList
+        data_type_params:
+          perception_msgs__ObjectList:
+            topics:
+              - /understanding/object_fusion_intersection/fused_object_list
+
+    rules:
+      - event_detector_operator_plugin::RitaRecordingTriggerRule
+
+    rule_params:
+      event_detector_operator_plugin::RitaRecordingTriggerRule:
+        enabled: true
+        parameters:
+          pause_after_trigger_sec: 10.0
+          srisu_profile_ids_intersection:
+            - srisu1
+            - srisu2
+            - srisu3
+            - srisu4
+          srisu_profile_ids_roundabout:
+            - srisu5
+            - srisu6
+            - srisu7
+            - srisu8

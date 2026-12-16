@@ -1,0 +1,8 @@
+<library path="event_detector_operator_plugin">
+  <class type="event_detector_operator_plugin::CollectivePerceptionRule" base_class_type="event_detector::AnalysisRule" />
+  <class type="event_detector_operator_plugin::CooperativePerceptionPlanningRule" base_class_type="event_detector::AnalysisRule" />
+  <class type="event_detector_operator_plugin::CooperativeTrajectoryPlanningRule" base_class_type="event_detector::AnalysisRule" />
+  <class type="event_detector_operator_plugin::PosePointCloudDbRecordingRule" base_class_type="event_detector::AnalysisRule" />
+  <class type="event_detector_operator_plugin::RitaPerceptionOnDemandRule" base_class_type="event_detector::AnalysisRule" />
+  <class type="event_detector_operator_plugin::RitaRecordingTriggerRule" base_class_type="event_detector::AnalysisRule" />
+</library>
